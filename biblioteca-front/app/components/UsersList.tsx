@@ -14,6 +14,19 @@ type UsersListProps = {
 export default function UsersList({ users, loading, onEdit, onDeleteSuccess }: UsersListProps) {
 
   const handleDelete = async (id: number, name: string) => {
+
+    if (!confirm(`Tem a certeza de que deseja apagar esse usuário "${name}"?`)) return;
+        
+        const token = localStorage.getItem('authToken');
+        if (!token) return;
+    
+        try {
+          await deleteUser(id, token);
+          alert('Usuário apagado com sucesso.');
+          onDeleteSuccess();
+        } catch (err: any) {
+          alert(`Erro: ${err.message}`);
+        }
   };
 
   if (loading) return <p>A carregar utilizadores...</p>;
@@ -35,9 +48,6 @@ export default function UsersList({ users, loading, onEdit, onDeleteSuccess }: U
               <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{user.nome}</td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{user.email}</td>
               <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-4">
-                <Link href={`/dashboard/usuarios/${user.id}/historico`} className="text-green-600 hover:text-green-900">
-                  Histórico
-                </Link>
                 <button onClick={() => onEdit(user)} className="text-indigo-600 hover:text-indigo-900">Editar</button>
                 <button onClick={() => handleDelete(user.id, user.nome)} className="text-red-600 hover:text-red-900">Apagar</button>
               </td>
