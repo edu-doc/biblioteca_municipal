@@ -35,17 +35,17 @@ export default function UsuariosPage() {
   return (
     <>
       <div className="space-y-8">
-        <h1 className="text-2xl font-bold text-gray-800">Gerenciamento de Utilizadores</h1>
+        <h1 className="text-2xl font-bold text-gray-800">Gerenciamento de Usuários</h1>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-1">
             <div className="rounded-lg bg-white p-6 shadow-md">
-              <h2 className="text-xl font-semibold mb-4">Cadastrar Novo Utilizador</h2>
+              <h2 className="text-xl font-semibold mb-4">Cadastrar Novo Usuários</h2>
               <CreateUserForm onUserCreated={fetchUsers} />
             </div>
           </div>
           <div className="lg:col-span-2">
              <div className="rounded-lg bg-white p-6 shadow-md">
-               <h2 className="text-xl font-semibold mb-4">Utilizadores Cadastrados</h2>
+               <h2 className="text-xl font-semibold mb-4">Usuários Cadastrados</h2>
               <UsersList
                 users={users}
                 loading={loading}
