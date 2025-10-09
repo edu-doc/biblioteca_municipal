@@ -38,53 +38,43 @@ export default function LoginForm() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-4"> 
-      
-      <div className="w-full max-w-md"> 
-        
-        <h1 className="text-center text-4xl font-extrabold text-indigo-600 mb-8"> 
+    <main className="flex min-h-screen items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <h1 className="text-center text-4xl font-extrabold text-indigo-600 mb-8">
           Biblioteca Municipal
         </h1>
-        
         <form
           onSubmit={handleSubmit}
           className="space-y-6 rounded-lg bg-white p-8 shadow-xl border border-gray-200"
         >
-          
           <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2"
-                required
-                autoComplete="email"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Senha
-              </label>
-              <input
-                type="password"
-                id="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2"
-                required
-                autoComplete="current-password"
-              />
-            </div>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+              Email do Bibliotecário
+            </label>
+            <input
+              type="email"
+              id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2"
+              required
+              autoComplete="email"
+            />
+          </div>
+          <div>
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+              Senha
+            </label>
+            <input
+              type="password"
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2"
+              required
+              autoComplete="current-password"
+            />
+          </div>
 
           <div className="text-sm">
             <Link href="/recuperar-senha" className="font-medium text-indigo-600 hover:text-indigo-500">
@@ -98,12 +88,18 @@ export default function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50"
+              className="flex w-full justify-center rounded-md bg-indigo-600 py-2 px-4 text-sm text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
             >
               {loading ? 'Entrando...' : 'Login'}
             </button>
           </div>
         </form>
+
+        <div className="mt-6 text-center">
+          <Link href="/renovacao" className="font-medium text-indigo-600 hover:text-indigo-500">
+            Renovação Online de Empréstimo
+          </Link>
+        </div>
       </div>
     </main>
   );

@@ -425,3 +425,31 @@ export const resetPassword = async (token: string, password: string, passwordCon
 
   return response.json();
 };
+
+export const getMeusEmprestimosAtivos = async (cpf: string, senha: string) => {
+  const response = await fetch(`${API_URL}/usuarios/emprestimos_ativos`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cpf, senha }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.errors || 'Não foi possível buscar seus empréstimos.');
+  }
+  return response.json();
+};
+
+export const renovarEmprestimoPorId = async (emprestimoId: number) => {
+  const response = await fetch(`${API_URL}/emprestimos/${emprestimoId}/renovar`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    const errorMessage = Array.isArray(errorData.errors) ? errorData.errors[0] : errorData.errors;
+    throw new Error(errorMessage || 'Não foi possível renovar o empréstimo.');
+  }
+  return response.json();
+};
